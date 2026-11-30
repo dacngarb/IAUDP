@@ -13,22 +13,23 @@ class Jarra:
         self.contenido = contenido
 
     def llenar(self):
-        self.contenido += self.capacidad
+        self.contenido = self.capacidad
 
     def vaciar(self):
-        self.contenido -= self.capacidad
+        self.contenido = 0
 
     def servir(self, cantidad: int):
         if cantidad > self.contenido:
             raise ValueError("La cantidad solicitada es superior al conenido")
         self.contenido -= cantidad
 
-    def llenar_desde(self, otra):
-        espacio = self.capacidad - self.contenido
-        cantidad = min(espacio, otra.contenido)
-
-        self.contenido += cantidad
-        otra.contenido -= cantidad
+    def llenar_desde(self, jarra: Jarra):
+        if self.capacidad - self.contenido <= jarra.contenido:
+            self.llenar()
+            jarra.servir(self.capacidad - self.contenido)
+        elif self.capacidad -self.contenido > jarra.contenido:
+            self.contenido += jarra.contenido
+            jarra.vaciar()
 
     def __str__(self):
         return f"Jarra [capacidad = {self.capacidad} | contenido = {self.contenido}]"
