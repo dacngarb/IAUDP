@@ -2,7 +2,6 @@ from tarjeta import Tarjeta
 from tarjetaCredito import TarjetaCredito
 
 tarjeta = Tarjeta("Juan", 100)
-print(tarjeta)
 tarjeta.pagar(30)
 print("Saldo:", tarjeta.saldo)
 tarjeta.recibir_ingreso(50)
