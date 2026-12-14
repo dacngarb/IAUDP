@@ -1,7 +1,29 @@
 def convertir_acciones(compania: str, numero_acciones: int, moneda_cambio: str)-> float:
 
+    if not isinstance(compania, str):
+        raise TypeError("La compañia debe ser string")
+    
+    if not isinstance(numero_acciones, int) or isinstance(numero_acciones, bool):
+        raise TypeError("El numero de acciones debe ser int")
+    
+    if not isinstance(moneda_cambio, str):
+        raise TypeError("La moneda debe ser un string")
+    
     compania = compania.upper()
     moneda_cambio = moneda_cambio.lower()
+
+    if  numero_acciones < 0:
+        raise ValueError("El numero de acciones no puede ser negativo")
+
+    if compania not in ["NVDA", "SONY", "BMW"]:
+        raise ValueError("Compañía no aceptada")
+
+    if moneda_cambio not in ["euro", "dolar", "libra"]:
+        raise ValueError("Moneda no válida")
+
+    
+    
+    
 
     valor_accion = 0.0
 
